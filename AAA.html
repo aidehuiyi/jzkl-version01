@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陕西智析云图信息科技有限责任公司—辉精灵硬科技净水器</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00a8ff;
+            --secondary: #0097e6;
+            --dark: #192a56;
+            --light: #f5f6fa;
+            --accent: #44bd32;
+            --warning: #fbc531;
+            --danger: #e84118;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f9ff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(225deg, var(--primary), var(--dark));
+            color: white;
+            padding: 5px 5%;
+            position: sticky;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 5px;
+            background: red;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1592919505780-303950717430?ixlib=rb-4.0.3') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 168, 255, 0.4);
+        }
+
+        .cta-button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 168, 255, 0.6);
+        }
+
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .product-overview {
+            background: white;
+        }
+
+        .overview-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .product-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(145deg, #e0e0e0, #f5f5f5);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features {
+            flex: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .data-monitor {
+            background: linear-gradient(135deg, var(--dark), #0c2461);
+            color: white;
+        }
+
+        .data-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .data-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .data-card i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .data-card .value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .data-card .unit {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .status-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .status-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        .status-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .iot-features {
+            background: var(--light);
+        }
+
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .feature-card-header i {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card-body {
+            padding: 25px;
+        }
+
+        .feature-card-body ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .feature-card-body ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-card-body ul li i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 8% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        @media (max-width: 992px) {
+            .overview-content {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin-left: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero {
+                padding: 0 5%;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .section {
+                padding: 70px 5%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fillTds {
+            0% { width: 60%; }
+            100% { width: 85%; }
+        }
+
+        @keyframes fillFilter {
+            0% { width: 20%; }
+            100% { width: 35%; }
+        }
+
+        @keyframes fillFlow {
+            0% { width: 65%; }
+            100% { width: 92%; }
+        }
+
+        .status-tds .status-fill {
+            background: var(--accent);
+            animation: fillTds 2s forwards;
+        }
+
+        .status-filter .status-fill {
+            background: var(--warning);
+            animation: fillFilter 2s forwards;
+        }
+
+        .status-flow .status-fill {
+            background: var(--primary);
+            animation: fillFlow 2s forwards;
+        }
+
+        .pulse {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-filter"></i>
+            <span>陕西智析云图信息科技有限责任公司—辉精灵硬科技净水器</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#overview">产品概览</a></li>
+                <li><a href="#monitor">实时监控</a></li>
+                <li><a href="#features">智能功能</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>量子智能互联，<br>健康饮水新体验</h1>
+            <p>辉精灵硬科技净水器，实时监测水质状况，智能管理滤芯寿命，通过手机APP远程控制，为您全家提供安全健康的饮用水。</p>
+            <a href="#" class="cta-button">立即体验 <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section id="overview" class="section product-overview">
+        <h2 class="section-title">辉精灵硬科技净水器</h2>
+        <p class="section-subtitle">高效过滤系统与智能科技的完美结合，为您带来纯净健康的饮用水体验</p>
+        
+        <div class="overview-content">
+            <div class="product-image">
+                <img src="https://cdn.pixabay.com/photo/2019/03/31/16/52/water-filter-4093477_1280.png" alt="辉精灵硬科技净水器">
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>智能物联控制</h3>
+                        <p>通过手机App随时随地查看水质数据、滤芯寿命、用水量统计，并可远程控制净水器开关。</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>五级深度过滤</h3>
+                        <p>PP棉过滤、颗粒活性炭、复合滤芯、RO反渗透膜、后置活性炭，有效去除99.99%污染物。</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>1.5升/分钟大流量</h3>
+                        <p>突破传统净水器流速瓶颈，满足家庭大流量用水需求，无需等待。</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>智能提醒系统</h3>
+                        <p>滤芯寿命到期提醒、故障预警、水质异常报警，确保您的饮水安全无忧。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="monitor" class="section data-monitor">
+        <h2 class="section-title">实时水质监测</h2>
+        <p class="section-subtitle">持续监控水质关键指标，让每一次饮水都安全透明</p>
+        
+        <div class="data-cards">
+            <div class="data-card">
+                <i class="fas fa-flask"></i>
+                <h3>TDS值</h3>
+                <div class="value">3</div>
+                <div class="unit">ppm (纯净水标准)</div>
+                <div class="status-bar status-tds">
+                    <div class="status-fill"></div>
+                </div>
+                <div class="status-info">优质：0-10 ppm 理想饮用水</div>
+            </div>
+            <div class="data-card">
+                <i class="fas fa-tint"></i>
+                <h3>滤芯寿命</h3>
+                <div class="value">70%</div>
+                <div class="unit">剩余使用时间</div>
+                <div class="status-bar status-filter">
+                    <div class="status-fill"></div>
+                </div>
+                <div class="status-info">预计剩余寿命：111天</div>
+            </div>
+            <div class="data-card">
+                <i class="fas fa-water"></i>
+                <h3>日用水量</h3>
+                <div class="value">12<span class="pulse">L</span></div>
+                <div class="unit">今日用水量</div>
+                <div class="status-bar status-flow">
+                    <div class="status-fill"></div>
+                </div>
+                <div class="status-info">平均日用水量：8L</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section iot-features">
+        <h2 class="section-title">智能物联功能</h2>
+        <p class="section-subtitle">通过物联网技术，让净水器成为您智慧家庭的核心成员</p>
+        
+        <div class="feature-cards">
+            <div class="feature-card">
+                <div class="feature-card-header">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>远程智能控制</h3>
+                </div>
+                <div class="feature-card-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 手机App远程控制净水器开关</li>
+                        <li><i class="fas fa-check-circle"></i> 实时查看水质数据和滤芯状态</li>
+                        <li><i class="fas fa-check-circle"></i> 自定义用水计划，定时开关机</li>
+                        <li><i class="fas fa-check-circle"></i> 一键启动自清洁模式</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>智能数据分析</h3>
+                </div>
+                <div class="feature-card-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 每日/每周/每月用水量统计</li>
+                        <li><i class="fas fa-check-circle"></i> 水质变化趋势图表分析</li>
+                        <li><i class="fas fa-check-circle"></i> 用水报告生成与分享</li>
+                        <li><i class="fas fa-check-circle"></i> 用水习惯智能分析</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-card-header">
+                    <i class="fas fa-cogs"></i>
+                    <h3>智能滤芯管理</h3>
+                </div>
+                <div class="feature-card-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 滤芯寿命实时监测</li>
+                        <li><i class="fas fa-check-circle"></i> 一键购买更换滤芯</li>
+                        <li><i class="fas fa-check-circle"></i> 滤芯更换步骤指导</li>
+                        <li><i class="fas fa-check-circle"></i> 滤芯使用历史记录</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>关于我们</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-building"></i> 公司简介</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> 团队介绍</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> 新闻中心</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 联系我们</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>产品中心</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-filter"></i> 智能净水器</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> 滤芯配件</a></li>
+                    <li><a href="#"><i class="fas fa-mobile-alt"></i> App下载</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> 安装服务</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>客户支持</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-book"></i> 使用手册</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> 常见问题</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> 保修政策</a></li>
+                    <li><a href="#"><i class="fas fa-headset"></i> 在线客服</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>关注我们</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                    <li><a href="#"><i class="fab fa-weibo"></i> 官方微博</a></li>
+                    <li><a href="#"><i class="fab fa-tiktok"></i> 抖音账号</a></li>
+                    <li><a href="#"><i class="fas fa-phone-alt"></i> 客服热线: 029-33292222</a></li>
+                </ul>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 陕西智析云图信息科技有限责任公司——辉精灵硬科技净水器 （69088041号版权所有） | 陕ICP备2025082378号</p>
+            <p>健康饮水，智能生活 - 让每个家庭放心享受纯净水源</p>
+        </div>
+    </footer>
+</body>
+</html>
