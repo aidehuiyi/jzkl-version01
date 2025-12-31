@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迎接2026新年</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #0a0a2a, #1a2a4a);
+            color: white;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 900px;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #33ccff, 0 0 20px #33ccff, 0 0 30px #33ccff;
+            background: linear-gradient(to right, #33ccff, #aaddff, #33ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .year {
+            font-size: 6rem;
+            color: #33ccff;
+            text-shadow: 0 0 15px #33ccff, 0 0 30px #33ccff;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            margin-top: 20px;
+            color: #aaddff;
+            max-width: 800px;
+            line-height: 1.6;
+            background-color: rgba(0, 30, 60, 0.5);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid rgba(51, 204, 255, 0.3);
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(to top, #e6f7ff, #cceeff);
+            z-index: 1;
+            box-shadow: 0 -5px 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .snow-ground {
+            position: absolute;
+            bottom: 180px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: white;
+            opacity: 0.9;
+            filter: blur(2px);
+            z-index: 2;
+        }
+        
+        .people-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 60px;
+            margin-bottom: 180px;
+            z-index: 10;
+            position: relative;
+            height: 300px;
+        }
+        
+        .person {
+            width: 140px;
+            height: 200px;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .person:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .person:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        
+        .person:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        /* 可爱人物造型 */
+        .head {
+            width: 70px;
+            height: 70px;
+            background-color: #ffccaa;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 35px;
+            z-index: 5;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 添加可爱的脸蛋 */
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+        
+        .eye {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+            top: 25px;
+        }
+        
+        .eye.left {
+            left: 18px;
+        }
+        
+        .eye.right {
+            right: 18px;
+        }
+        
+        .mouth {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            border-bottom: 4px solid #ff6666;
+            border-radius: 0 0 50% 50%;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 不同的帽子 */
+        .hat {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background-color: #ff3366;
+            border-radius: 50% 50% 0 0;
+            top: -20px;
+            left: 5px;
+            z-index: 4;
+        }
+        
+        .person2 .hat {
+            background-color: #33cc33;
+            width: 50px;
+            height: 30px;
+            left: 10px;
+        }
+        
+        .person3 .hat {
+            background-color: #ff9933;
+            width: 70px;
+            height: 35px;
+            left: 0;
+        }
+        
+        .body {
+            width: 80px;
+            height: 90px;
+            position: absolute;
+            top: 60px;
+            left: 30px;
+            border-radius: 40% 40% 10% 10%;
+            z-index: 3;
+        }
+        
+        .person1 .body {
+            background-color: #ff3366;
+            box-shadow: 0 5px 10px rgba(255, 51, 102, 0.3);
+        }
+        
+        .person2 .body {
+            background-color: #33cc33;
+            box-shadow: 0 5px 10px rgba(51, 204, 51, 0.3);
+        }
+        
+        .person3 .body {
+            background-color: #ff9933;
+            box-shadow: 0 5px 10px rgba(255, 153, 51, 0.3);
+        }
+        
+        .arm {
+            width: 60px;
+            height: 15px;
+            background-color: #ffccaa;
+            position: absolute;
+            top: 80px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        .arm.left {
+            left: 0;
+            transform: rotate(20deg);
+        }
+        
+        .arm.right {
+            right: 0;
+            transform: rotate(-20deg);
+        }
+        
+        .leg {
+            width: 20px;
+            height: 70px;
+            background-color: #ffccaa;
+            position: absolute;
+            top: 140px;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+        
+        .leg.left {
+            left: 40px;
+        }
+        
+        .leg.right {
+            right: 40px;
+        }
+        
+        /* 雪花效果 */
+        .snow {
+            position: absolute;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: snowfall linear infinite;
+            z-index: 1;
+        }
+        
+        /* 蓝色烟花效果 */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out infinite;
+            z-index: 0;
+        }
+        
+        /* 动画定义 */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #33ccff, 0 0 20px #33ccff, 0 0 30px #33ccff;
+            }
+            to {
+                text-shadow: 0 0 15px #aaddff, 0 0 25px #aaddff, 0 0 35px #aaddff;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes snowfall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 10px 2px #33ccff,
+                            0 0 20px 4px #33ccff;
+            }
+            100% {
+                transform: scale(40);
+                opacity: 0;
+                box-shadow: 0 0 30px 8px #33ccff,
+                            0 0 60px 12px #33ccff,
+                            0 0 100px 15px #33ccff;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .year {
+                font-size: 4rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .people-container {
+                gap: 30px;
+                margin-bottom: 150px;
+            }
+            
+            .person {
+                width: 100px;
+                height: 160px;
+            }
+            
+            .head {
+                width: 50px;
+                height: 50px;
+                left: 25px;
+            }
+            
+            .body {
+                width: 60px;
+                height: 70px;
+                left: 20px;
+                top: 40px;
+            }
+            
+            .leg {
+                height: 60px;
+                top: 110px;
+            }
+            
+            .leg.left {
+                left: 30px;
+            }
+            
+            .leg.right {
+                right: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>迎接2026新年</h1>
+        <div class="year">2026</div>
+        
+        <div class="people-container">
+            <div class="person person1">
+                <div class="hat"></div>
+                <div class="head">
+                    <div class="face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+            
+            <div class="person person2">
+                <div class="hat"></div>
+                <div class="head">
+                    <div class="face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+            
+            <div class="person person3">
+                <div class="hat"></div>
+                <div class="head">
+                    <div class="face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+        </div>
+        
+        <p class="message">仰望星空，蓝色烟花绽放；脚踏雪地，迎接崭新一年。愿2026带来无限希望与美好！</p>
+    </div>
+    
+    <!-- 地面和雪地 -->
+    <div class="snow-ground"></div>
+    <div class="ground"></div>
+
+    <script>
+        // 创建雪花
+        function createSnow() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snow');
+            
+            // 随机大小
+            const size = Math.random() * 8 + 4;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            
+            // 随机位置
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            
+            // 随机透明度
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            // 随机动画时长
+            const duration = Math.random() * 8 + 5;
+            snowflake.style.animationDuration = `${duration}s`;
+            
+            // 随机延迟
+            snowflake.style.animationDelay = `${Math.random() * 5}s`;
+            
+            // 随机飘动幅度
+            const drift = Math.random() * 40 - 20;
+            snowflake.style.setProperty('--drift', `${drift}px`);
+            
+            document.body.appendChild(snowflake);
+            
+            // 雪花消失后移除
+            setTimeout(() => {
+                snowflake.remove();
+            }, duration * 1000);
+        }
+        
+        // 持续生成雪花
+        function generateSnow() {
+            // 先创建一些雪花
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => createSnow(), i * 100);
+            }
+            
+            // 持续生成
+            setInterval(createSnow, 150);
+        }
+        
+        // 创建蓝色烟花
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // 随机蓝色调
+            const blueShades = ['#33ccff', '#3399ff', '#3366ff', '#33ffff', '#3388ff'];
+            const color = blueShades[Math.floor(Math.random() * blueShades.length)];
+            firework.style.backgroundColor = color;
+            
+            // 随机位置 - 主要在上方区域
+            firework.style.left = `${Math.random() * 80 + 10}vw`;
+            firework.style.top = `${Math.random() * 40 + 10}vh`;
+            
+            // 随机大小
+            const size = Math.random() * 4 + 3;
+            firework.style.width = `${size}px`;
+            firework.style.height = `${size}px`;
+            
+            // 随机动画时长
+            const duration = Math.random() * 0.5 + 1.2;
+            firework.style.animationDuration = `${duration}s`;
+            
+            document.body.appendChild(firework);
+            
+            // 烟花消失后移除
+            setTimeout(() => {
+                firework.remove();
+            }, duration * 1000);
+        }
+        
+        // 持续生成蓝色烟花
+        function generateFireworks() {
+            // 初始生成一些烟花
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => createFirework(), i * 400);
+            }
+            
+            // 然后定期生成
+            setInterval(() => {
+                // 每次生成1-3个烟花
+                const count = Math.floor(Math.random() * 3) + 1;
+                for(let i = 0; i < count; i++) {
+                    setTimeout(() => createFirework(), i * 300);
+                }
+            }, 2500);
+        }
+        
+        // 添加新年倒计时
+        function updateCountdown() {
+            // 设置2026年新年时间
+            const newYear2026 = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = newYear2026 - now;
+            
+            // 计算天、小时、分钟、秒
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // 显示倒计时
+            const countdownElement = document.getElementById('countdown');
+            if (countdownElement) {
+                countdownElement.innerHTML = `距离2026新年还有: ${days}天 ${hours}小时 ${minutes}分 ${seconds}秒`;
+            }
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 创建倒计时元素
+            const countdownDiv = document.createElement('div');
+            countdownDiv.id = 'countdown';
+            countdownDiv.style.cssText = `
+                font-size: 1.8rem;
+                margin-top: 30px;
+                color: #33ccff;
+                text-shadow: 0 0 10px #33ccff;
+                padding: 15px 25px;
+                background-color: rgba(0, 30, 60, 0.7);
+                border-radius: 15px;
+                border: 2px solid rgba(51, 204, 255, 0.5);
+                z-index: 20;
+                position: relative;
+            `;
+            document.querySelector('.container').appendChild(countdownDiv);
+            
+            // 初始化倒计时
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // 开始生成雪花和烟花
+            generateSnow();
+            generateFireworks();
+            
+            // 添加一些闪烁的星星背景
+            for(let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.backgroundColor = '#ffffff';
+                star.style.borderRadius = '50%';
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 70}vh`;
+                star.style.opacity = `${Math.random() * 0.7 + 0.3}`;
+                star.style.animation = `pulse ${Math.random() * 3 + 2}s infinite alternate`;
+                star.style.zIndex = '0';
+                document.body.appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>
