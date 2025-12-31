@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大大的爱心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #1a0033;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .heart {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background-color: #ff3366;
+            transform: rotate(45deg);
+            margin: 50px auto;
+            box-shadow: 
+                0 0 50px #ff3366,
+                0 0 100px #ff3366,
+                0 0 150px #ff3366;
+            animation: heartbeat 1.2s infinite alternate;
+            cursor: pointer;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background-color: #ff3366;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -200px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: -200px;
+        }
+        
+        .heart:hover {
+            animation: pulse 0.8s infinite alternate, glow 1s infinite alternate;
+        }
+        
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        .title {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #ff66a3, 0 0 20px #ff66a3;
+            animation: colorShift 3s infinite alternate;
+        }
+        
+        .message {
+            color: #ff99cc;
+            font-size: 1.5rem;
+            margin-top: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .small-heart {
+            position: absolute;
+            background-color: #ff6699;
+            width: 20px;
+            height: 20px;
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+        
+        .small-heart::before,
+        .small-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff6699;
+            border-radius: 50%;
+        }
+        
+        .small-heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .small-heart::after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .controls {
+            margin-top: 40px;
+        }
+        
+        button {
+            background-color: #ff3366;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        button:hover {
+            background-color: #ff6699;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+        
+        /* 动画定义 */
+        @keyframes heartbeat {
+            0% {
+                transform: rotate(45deg) scale(1);
+            }
+            50% {
+                transform: rotate(45deg) scale(1.05);
+            }
+            100% {
+                transform: rotate(45deg) scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: rotate(45deg) scale(1);
+            }
+            100% {
+                transform: rotate(45deg) scale(1.2);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 
+                    0 0 50px #ff3366,
+                    0 0 100px #ff3366,
+                    0 0 150px #ff3366;
+            }
+            100% {
+                box-shadow: 
+                    0 0 70px #ff3366,
+                    0 0 140px #ff3366,
+                    0 0 200px #ff3366;
+            }
+        }
+        
+        @keyframes colorShift {
+            0% {
+                color: #ffffff;
+                text-shadow: 0 0 10px #ff66a3, 0 0 20px #ff66a3;
+            }
+            100% {
+                color: #ffccdd;
+                text-shadow: 0 0 15px #ff3366, 0 0 30px #ff3366;
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .heart {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .heart::before,
+            .heart::after {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .heart::before {
+                top: -150px;
+            }
+            
+            .heart::after {
+                left: -150px;
+            }
+            
+            .heart-text {
+                font-size: 2.5rem;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+                padding: 0 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .heart {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .heart::before,
+            .heart::after {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .heart::before {
+                top: -125px;
+            }
+            
+            .heart::after {
+                left: -125px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .heart-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">❤️ 大大的爱心 ❤️</h1>
+        
+        <div class="heart">
+            <div class="heart-text">LOVE</div>
+        </div>
+        
+        <p class="message">爱是世界上最美好的情感，这个跳动的心代表着无尽的关怀与温暖。愿爱充满你的每一天！</p>
+        
+        <div class="controls">
+            <button id="changeColor">变换颜色</button>
+            <button id="moreHearts">更多爱心</button>
+            <button id="reset">重置效果</button>
+        </div>
+    </div>
+    
+    <!-- 背景小爱心容器 -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <script>
+        // 获取DOM元素
+        const heart = document.querySelector('.heart');
+        const changeColorBtn = document.getElementById('changeColor');
+        const moreHeartsBtn = document.getElementById('moreHearts');
+        const resetBtn = document.getElementById('reset');
+        const heartsBg = document.getElementById('heartsBg');
+        
+        // 爱心颜色数组
+        const heartColors = [
+            '#ff3366', // 红色系
+            '#ff6699', // 粉色
+            '#ff33cc', // 紫红色
+            '#ff6633', // 橙色
+            '#ff3333', // 亮红色
+            '#ff0066', // 深粉色
+            '#cc3366', // 玫红色
+            '#ff99cc'  // 浅粉色
+        ];
+        
+        let currentColorIndex = 0;
+        
+        // 变换爱心颜色
+        function changeHeartColor() {
+            currentColorIndex = (currentColorIndex + 1) % heartColors.length;
+            const newColor = heartColors[currentColorIndex];
+            
+            // 改变爱心颜色
+            heart.style.backgroundColor = newColor;
+            heart.style.boxShadow = 
+                `0 0 50px ${newColor},
+                 0 0 100px ${newColor},
+                 0 0 150px ${newColor}`;
+            
+            // 改变伪元素颜色
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .heart::before, .heart::after {
+                    background-color: ${newColor} !important;
+                }
+            `;
+            
+            // 移除之前添加的样式
+            const oldStyle = document.querySelector('#dynamicHeartStyle');
+            if (oldStyle) {
+                oldStyle.remove();
+            }
+            
+            style.id = 'dynamicHeartStyle';
+            document.head.appendChild(style);
+            
+            // 添加颜色变换动画效果
+            heart.style.animation = 'none';
+            setTimeout(() => {
+                heart.style.animation = 'heartbeat 1.2s infinite alternate';
+            }, 10);
+        }
+        
+        // 创建漂浮的小爱心
+        function createFloatingHeart() {
+            const smallHeart = document.createElement('div');
+            smallHeart.className = 'small-heart';
+            
+            // 随机大小
+            const size = Math.random() * 30 + 15;
+            smallHeart.style.width = `${size}px`;
+            smallHeart.style.height = `${size}px`;
+            
+            // 随机颜色
+            const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            smallHeart.style.backgroundColor = color;
+            
+            // 设置伪元素颜色
+            smallHeart.style.setProperty('--heart-color', color);
+            
+            // 随机位置
+            smallHeart.style.left = `${Math.random() * 100}vw`;
+            smallHeart.style.top = `100vh`;
+            
+            // 添加到背景
+            heartsBg.appendChild(smallHeart);
+            
+            // 动画效果
+            const duration = Math.random() * 3 + 4;
+            smallHeart.style.animation = `float ${duration}s linear forwards`;
+            smallHeart.style.opacity = '0.8';
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                if (smallHeart.parentNode) {
+                    smallHeart.remove();
+                }
+            }, duration * 1000);
+            
+            // 更新伪元素
+            setTimeout(() => {
+                smallHeart.style.setProperty('--heart-color', color);
+                const beforeStyle = `background-color: ${color} !important`;
+                const afterStyle = `background-color: ${color} !important`;
+                
+                smallHeart.setAttribute('data-before', beforeStyle);
+                smallHeart.setAttribute('data-after', afterStyle);
+                
+                // 动态创建样式来改变伪元素颜色
+                const styleId = `heart-style-${Date.now()}`;
+                const style = document.createElement('style');
+                style.id = styleId;
+                style.innerHTML = `
+                    .small-heart[data-before="${beforeStyle}"]::before {
+                        ${beforeStyle}
+                    }
+                    .small-heart[data-after="${afterStyle}"]::after {
+                        ${afterStyle}
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // 清理样式
+                setTimeout(() => {
+                    const styleToRemove = document.getElementById(styleId);
+                    if (styleToRemove) {
+                        styleToRemove.remove();
+                    }
+                }, duration * 1000);
+            }, 10);
+        }
+        
+        // 创建多个漂浮爱心
+        function createMultipleHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 100);
+            }
+        }
+        
+        // 重置所有效果
+        function resetEffects() {
+            // 重置爱心颜色
+            const originalColor = '#ff3366';
+            heart.style.backgroundColor = originalColor;
+            heart.style.boxShadow = 
+                `0 0 50px ${originalColor},
+                 0 0 100px ${originalColor},
+                 0 0 150px ${originalColor}`;
+            
+            // 重置伪元素颜色
+            const oldStyle = document.querySelector('#dynamicHeartStyle');
+            if (oldStyle) {
+                oldStyle.remove();
+            }
+            
+            // 清除所有漂浮的爱心
+            while (heartsBg.firstChild) {
+                heartsBg.removeChild(heartsBg.firstChild);
+            }
+            
+            // 重置动画
+            heart.style.animation = 'heartbeat 1.2s infinite alternate';
+            
+            currentColorIndex = 0;
+        }
+        
+        // 随机创建背景小爱心
+        function createBackgroundHearts() {
+            // 初始创建一些爱心
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 300);
+            }
+            
+            // 定期创建
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createFloatingHeart();
+                }
+            }, 800);
+        }
+        
+        // 事件监听
+        changeColorBtn.addEventListener('click', changeHeartColor);
+        moreHeartsBtn.addEventListener('click', createMultipleHearts);
+        resetBtn.addEventListener('click', resetEffects);
+        
+        // 点击爱心也可以变换颜色
+        heart.addEventListener('click', changeHeartColor);
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 创建背景爱心
+            createBackgroundHearts();
+            
+            // 添加键盘快捷键
+            document.addEventListener('keydown', function(event) {
+                if (event.code === 'Space') {
+                    changeHeartColor();
+                } else if (event.code === 'KeyH') {
+                    createMultipleHearts();
+                } else if (event.code === 'KeyR') {
+                    resetEffects();
+                }
+            });
+            
+            // 显示快捷键提示
+            setTimeout(() => {
+                const hint = document.createElement('div');
+                hint.innerHTML = '提示：按空格键变换颜色，H键添加更多爱心，R键重置';
+                hint.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    left: 0;
+                    right: 0;
+                    text-align: center;
+                    color: #ff99cc;
+                    font-size: 1rem;
+                    opacity: 0.7;
+                    z-index: 100;
+                `;
+                document.body.appendChild(hint);
+                
+                // 5秒后淡出
+                setTimeout(() => {
+                    hint.style.transition = 'opacity 1s';
+                    hint.style.opacity = '0';
+                    setTimeout(() => {
+                        if (hint.parentNode) {
+                            hint.remove();
+                        }
+                    }, 1000);
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
